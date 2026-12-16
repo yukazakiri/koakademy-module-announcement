@@ -66,7 +66,7 @@ final class AnnouncementController extends Controller
             'audience_roles' => 'nullable|array',
             'audience_roles.*' => 'string|in:guest,authenticated,admin,student,faculty',
             'display_locations' => 'nullable|array',
-            'display_locations.*' => 'string|in:all,login,signup,enrollment,home,admin_layout,student_layout,faculty_layout',
+            'display_locations.*' => 'string|in:'.implode(',', Announcement::LOCATION_OPTIONS),
             'starts_at' => 'nullable|date',
             'ends_at' => 'nullable|date|after_or_equal:starts_at',
         ]);
@@ -100,7 +100,7 @@ final class AnnouncementController extends Controller
             'audience_roles' => 'nullable|array',
             'audience_roles.*' => 'string|in:guest,authenticated,admin,student,faculty',
             'display_locations' => 'nullable|array',
-            'display_locations.*' => 'string|in:all,login,signup,enrollment,home,admin_layout,student_layout,faculty_layout',
+            'display_locations.*' => 'string|in:'.implode(',', Announcement::LOCATION_OPTIONS),
             'starts_at' => 'nullable|date',
             'ends_at' => 'nullable|date|after_or_equal:starts_at',
         ]);

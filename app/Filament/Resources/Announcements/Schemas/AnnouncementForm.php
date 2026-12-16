@@ -97,6 +97,7 @@ final class AnnouncementForm
                                 'signup' => 'Signup page',
                                 'enrollment' => 'Enrollment page',
                                 'home' => 'Public home page',
+                                'website' => 'School website',
                                 'admin_layout' => 'Admin layouts',
                                 'student_layout' => 'Student layouts',
                                 'faculty_layout' => 'Faculty layouts',

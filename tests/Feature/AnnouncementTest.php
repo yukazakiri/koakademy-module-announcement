@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Modules\Announcement\Models\Announcement;
+use Modules\Announcement\Services\AnnouncementDataService;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 use Tests\TestCase;
@@ -124,4 +125,81 @@ it('can delete an announcement', function () {
     $this->assertDatabaseMissing('announcements', [
         'id' => $announcement->id,
     ]);
+});
+
+it('allows targeting the school website display location when creating and updating announcements', function () {
+    $role = announcementRole('admin', ['Create:Announcement', 'Update:Announcement']);
+    $admin = User::factory()->create(['role' => 'admin']);
+    $admin->assignRole($role);
+
+    $response = $this->actingAs($admin)->post(route('administrators.announcements.store'), [
+        'title' => 'School Website Enrollment Banner',
+        'content' => 'Online enrollment is now open for BSIT and ACT.',
+        'type' => 'enrollment',
+        'priority' => 'high',
+        'display_mode' => 'banner',
+        'display_locations' => ['website'],
+        'link' => '/courses',
+        'action_label' => 'View open courses',
+        'is_active' => true,
+    ]);
+
+    $response->assertRedirect();
+
+    $announcement = Announcement::query()->where('title', 'School Website Enrollment Banner')->first();
+    expect($announcement)->not->toBeNull()
+        ->and($announcement->display_locations)->toBe(['website']);
+
+    $updateResponse = $this->actingAs($admin)->put(route('administrators.announcements.update', $announcement), [
+        'title' => 'School Website Enrollment Banner',
+        'content' => 'Updated website banner copy.',
+        'type' => 'enrollment',
+        'display_locations' => ['website', 'enrollment'],
+        'is_active' => true,
+    ]);
+
+    $updateResponse->assertRedirect();
+    expect($announcement->fresh()?->display_locations)->toBe(['website', 'enrollment']);
+});
+
+it('resolves only guest-visible website announcements for the public website location', function () {
+    $admin = User::factory()->create(['role' => 'admin']);
+
+    Announcement::factory()->create([
+        'title' => 'Website Banner',
+        'content' => 'Visible on the public school website.',
+        'status' => 'published',
+        'is_global' => true,
+        'is_active' => true,
+        'visibility_scope' => 'global',
+        'display_locations' => ['website'],
+        'created_by' => $admin->id,
+    ]);
+
+    Announcement::factory()->create([
+        'title' => 'Authenticated Website Notice',
+        'content' => 'Should not leak to public guests.',
+        'status' => 'published',
+        'is_global' => true,
+        'is_active' => true,
+        'visibility_scope' => 'authenticated_only',
+        'display_locations' => ['website'],
+        'created_by' => $admin->id,
+    ]);
+
+    Announcement::factory()->create([
+        'title' => 'Login Only Banner',
+        'content' => 'Only shown on login.',
+        'status' => 'published',
+        'is_global' => true,
+        'is_active' => true,
+        'visibility_scope' => 'global',
+        'display_locations' => ['login'],
+        'created_by' => $admin->id,
+    ]);
+
+    $items = app(AnnouncementDataService::class)->getSharedBannerAnnouncements(null, 'website');
+
+    expect($items)->toHaveCount(1)
+        ->and($items[0]['title'])->toBe('Website Banner');
 });

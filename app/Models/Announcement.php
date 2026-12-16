@@ -33,6 +33,7 @@ final class Announcement extends Model
         'signup',
         'enrollment',
         'home',
+        'website',
         'admin_layout',
         'student_layout',
         'faculty_layout',

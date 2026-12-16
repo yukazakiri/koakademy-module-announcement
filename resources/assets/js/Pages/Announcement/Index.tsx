@@ -160,6 +160,7 @@ const locationConfig: Record<string, { label: string; icon: typeof IconHome }> =
     signup: { label: "Signup", icon: IconUserPlus },
     enrollment: { label: "Enrollment", icon: IconNotebook },
     home: { label: "Home", icon: IconHome },
+    website: { label: "School website", icon: IconWorld },
     admin_layout: { label: "Admin layout", icon: IconLayoutDashboard },
     student_layout: { label: "Student layout", icon: IconSchool },
     faculty_layout: { label: "Faculty layout", icon: IconNotebook },
