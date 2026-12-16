@@ -15,10 +15,10 @@ a running container; Composer and the application image do that.
 
 ## Installation
 
-After `v1.1.0` is tagged and the package is published on Packagist, run the
+After `v1.2.0` is tagged and the package is published on Packagist, run the
 following commands from the host application's repository root:
 
-    composer require koakademy/announcement:^1.1
+    composer require koakademy/announcement:^1.2
     php artisan migrate --force
     php artisan optimize:clear
 
@@ -62,8 +62,9 @@ The custom admin workspace is available at
 administrator navigation. The Filament resource is also available at
 /admin/announcements under **Communications**.
 
-Create an announcement, choose its audience and publication window, save it,
-and verify it from the relevant portal or login page. Use the resource's
+Create an announcement, choose its audience, display locations (including
+`website` for public school website banners), and publication window, save it,
+and verify it from the relevant portal, school website, or login page. Use the resource's
 edit/delete actions to maintain an existing announcement. The module's
 policies and existing KoAkademy permissions still apply.
 
