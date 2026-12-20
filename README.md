@@ -117,3 +117,15 @@ Submit the public repository to Packagist and verify that version is visible.
 The registry proposes a separately reviewed, signed catalog update. A catalog entry
 does not update a running school image: the application must commit its Composer
 lockfile and deploy a new build. Tags have not been published by this proposal.
+
+
+## MCP & AI Agent Support
+
+When installed inside a KoAkademy host with `laravel/mcp` enabled, this module dynamically registers its role-scoped, school-isolated MCP primitives into both `KoAkademyServer` and KoAkademy's built-in AI agents:
+
+- **Tools (prefix `announcement-`):**
+  - `announcement-list-active-tool` (`#[IsReadOnly]`, Admin / Faculty / Student): active published announcements filtered by active school and caller audience role.
+  - `announcement-manage-tool` (`#[ReadOnlyActions(['list', 'get', 'templates', 'preview_publish'])]`, Admin): list, inspect, load built-in templates, draft/update, preview publish impact, publish (`confirm=true`), archive, and delete school-scoped announcements.
+- **Resource:** `module://announcement/active-feed`.
+- **Prompt:** `announcement-draft-circular-prompt`.
+- **Skill:** `resources/mcp/skills/announcement-communications/SKILL.md`.

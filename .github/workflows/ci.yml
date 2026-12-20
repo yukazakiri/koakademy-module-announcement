@@ -15,6 +15,6 @@ jobs:
             module_name: Announcement
             composer_package: koakademy/announcement
             run_host_tests: true
-            host_ref: ff3cae913b14b11737380446472f2119e3e60b28
+            host_ref: 27232f6a210a762b8d1e60d4fc979a6fa1efee9b
             host_require_dev: true
             host_test_paths: ../extension/tests tests/Feature/Modules/Announcement

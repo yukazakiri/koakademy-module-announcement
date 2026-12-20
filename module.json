@@ -15,7 +15,28 @@
         "laravel": "^13.0",
         "filament": "^5.0"
     },
-    "keywords": [],
+    "keywords": [
+        "announcements",
+        "communications",
+        "banners",
+        "portal"
+    ],
+    "permissions": [
+        "ViewAny:Announcement",
+        "View:Announcement",
+        "Create:Announcement",
+        "Update:Announcement",
+        "Delete:Announcement",
+        "view_announcements",
+        "manage_announcements"
+    ],
+    "mcp": {
+        "enabled_by_default": true,
+        "prefix": "announcement",
+        "skills": ["resources/mcp/skills"],
+        "redact_keys": [],
+        "instructions": "Use announcement-* tools and module://announcement/active-feed to view active campus announcements for the caller's role or (for admins) draft, preview, publish, and archive school-scoped announcements."
+    },
     "priority": 0,
     "providers": [
         "Modules\\Announcement\\Providers\\AnnouncementServiceProvider"

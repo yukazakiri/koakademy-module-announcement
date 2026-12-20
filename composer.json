@@ -27,6 +27,9 @@
         "coolsam/modules": "^5.0",
         "inertiajs/inertia-laravel": "^3.0"
     },
+    "suggest": {
+        "laravel/mcp": "^1.0"
+    },
     "require-dev": {
         "pestphp/pest": "^5.0"
     },
@@ -56,6 +59,6 @@
         }
     },
     "scripts": {
-        "test": "pest --compact tests/Unit/PackageContractTest.php"
+        "test": "pest tests/Unit"
     }
 }
